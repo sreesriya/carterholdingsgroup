@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Carter Holdings Group, Inc.</title>
+<meta name="description" content="Merchandise, FedEx and UPS shipping and pickup, printing, scanning, fax, notary, MoneyGram and packing supplies in Eastman, Georgia.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{--pink:#f6a9d2;--pink-deep:#b82a82;--purple:#b9a2f2;--purple-deep:#5b34a8;--lime:#d3f58b;--navy:#1a2764;--ink:#10142b;--paper:#fff8fd;--line:#e7d6f0;--muted:#5d5878}
+@media (prefers-color-scheme:dark){:root{--paper:#120a24;--ink:#f6efff;--line:#3a2a5e;--muted:#b9afd6;--pink-deep:#f6a9d2;--purple-deep:#b9a2f2}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.55 "Minion Variable Concept","Minion Pro","Minion 3","Crimson Pro",Georgia,"Times New Roman",serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--purple-deep);outline-offset:2px}
+header :focus-visible,#cart :focus-visible,.counter :focus-visible,.svc :focus-visible{outline-color:var(--lime)}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.logo b{color:var(--lime)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--lime)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;font:700 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;background:var(--lime);color:var(--navy)}
+.btn:hover{filter:brightness(.94)}
+.btn.pink{background:var(--pink);color:var(--navy)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.hero{background:var(--pink);color:var(--navy);padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:.98;letter-spacing:-.015em;margin:0 0 18px;font-weight:700}
+.hero p{font-size:1.15rem;max-width:34ch;margin:0 0 26px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.counter{background:var(--navy);color:#fff;border-radius:20px;padding:22px;box-shadow:10px 10px 0 var(--purple)}
+.counter h2{margin:0 0 12px;font-size:1.05rem;color:var(--lime)}
+.counter ul{list-style:none;margin:0;padding:0}
+.counter li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18);font-weight:600}
+.counter li span{color:var(--lime);font-weight:500;font-size:.9rem}
+section{padding:60px 0}
+h2.title{font-size:clamp(1.9rem,3.8vw,2.7rem);letter-spacing:-.01em;margin:0 0 6px;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.bar input,.bar select,.field input,.field textarea{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:inherit}
+.bar input{flex:1;min-width:200px}
+.chip{border:2px solid var(--purple-deep);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font:600 .92rem inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--purple-deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--paper) 92%,var(--purple))}
+.card .tag{align-self:flex-start;font-size:.8rem;font-weight:700;background:var(--navy);color:var(--lime);padding:2px 10px;border-radius:999px}
+.card h3{margin:0;font-size:1.1rem;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.price{font-weight:800;font-size:1.2rem;color:var(--pink-deep)}
+.card .btn{padding:8px 16px;font-size:.9rem}
+.stock{font-size:.8rem;color:var(--muted)}
+.svc{background:var(--purple);color:var(--navy)}
+.svc .sub{color:#2c2a78}
+.svc .card{background:var(--navy);border-color:transparent;color:#fff}
+.svc .card p,.svc .stock{color:#c9c3e6}
+.svc .price{color:var(--lime)}
+.svc .tag{background:var(--lime);color:var(--navy)}
+.carriers{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.carriers div{background:#fff;color:var(--navy);border-radius:14px;padding:14px 20px;font-weight:800;flex:1;min-width:230px}
+.carriers small{display:block;font-weight:500;color:var(--muted)}
+.note{background:var(--lime);color:var(--navy);padding:8px 0;font-size:.9rem;font-weight:600;text-align:center}
+.note[hidden]{display:none}
+#cart{position:fixed;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--navy);color:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:9}
+#cart[hidden]{display:none}
+#cart h3{margin:0 0 8px;color:var(--lime)}
+#cart ul{list-style:none;margin:0 0 10px;padding:0;max-height:180px;overflow:auto}
+#cart li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:.93rem}
+#cart .tot{display:flex;justify-content:space-between;font-weight:800;border-top:1px solid rgba(255,255,255,.25);padding-top:8px;margin-bottom:10px}
+#cart select{width:100%;margin-bottom:10px;padding:8px;border-radius:10px;font:inherit}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-weight:600;font-size:.93rem}
+footer{background:var(--navy);color:#cfd0ea;padding:28px 0;font-size:.9rem}
+footer b{color:var(--lime)}
+@media(max-width:760px){.hero .wrap,.contact{grid-template-columns:1fr}.hero{padding:44px 0 52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== motion, stickers, images ===== */
+main{overflow-x:clip}
+.wrap{position:relative;z-index:1}
+.hero,section{position:relative;overflow:hidden}
+#prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:20;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--pink),var(--purple),var(--lime))}
+.stk{position:absolute;z-index:0;pointer-events:none;transform:translate3d(0,var(--py,0px),0) rotate(var(--rot,0deg));will-change:transform}
+.stk svg{display:block;width:100%;height:auto}
+.fl{animation:float 5s ease-in-out infinite alternate}
+.sp{animation:spin 14s linear infinite}
+.pu{animation:pulse 2.6s ease-in-out infinite}
+.wi{animation:wiggle 2.2s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-16px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes wiggle{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(-40px) scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(.8deg)}}
+h1 span{display:inline-block;animation:pop .8s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:calc(var(--i)*.12s)}
+.counter{position:relative;animation:bob 6s ease-in-out infinite}
+.badge{position:absolute;right:-22px;top:-44px;width:104px;height:104px;z-index:2}
+.spinr{transform-origin:60px 60px;animation:spin 18s linear infinite}
+.ticker{background:var(--navy);color:var(--lime);transform:rotate(-1.2deg);margin:-16px -20px 0;padding:12px 0;overflow:hidden;position:relative;z-index:2;font-weight:800;font-size:1.05rem}
+.ticker div{display:flex;width:max-content;animation:ticker 28s linear infinite}
+.ticker span{padding:0 18px;white-space:nowrap}
+.ticker i{font-style:normal;color:var(--pink)}
+.ticker:hover div{animation-play-state:paused}
+h2.title{text-decoration:underline wavy var(--pink);text-decoration-thickness:3px;text-underline-offset:9px}
+.svc h2.title{text-decoration-color:#fff}
+.btn{transition:transform .2s cubic-bezier(.2,.9,.3,1.5),filter .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.rv{opacity:0;transform:translateY(28px) rotate(-2deg) scale(.95)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .7s cubic-bezier(.2,.9,.3,1.35) var(--d,0ms)}
+.card{overflow:hidden}
+.card.in:hover{transform:translateY(-5px) rotate(-.7deg);transition-delay:0s}
+.svc .media{aspect-ratio:16/9}
+.media{margin:-18px -18px 6px;aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;color:var(--navy);background-color:var(--pink);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 10px,transparent 10px 20px)}
+.media.m1{background-color:var(--purple)}
+.media.m2{background-color:var(--lime)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .5s}
+.card:hover .media img{transform:scale(1.07)}
+.media svg{width:34%;height:auto}
+.card:hover .media svg{animation:wiggle .6s ease-in-out 2 alternate}
+@media(max-width:480px){.logo span{display:none}}
+@media(max-width:760px){.badge{right:-6px;top:-38px;width:84px;height:84px}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.stk{transform:none}}
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px;align-items:center}
+.about img{display:block;width:100%;height:auto;max-width:340px;margin:0 auto;border-radius:24px;border:6px solid var(--pink);box-shadow:10px 10px 0 var(--purple);transform:rotate(-2deg)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:260px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="star" viewBox="0 0 100 100"><polygon fill="currentColor" points="50,5 61,38 96,38 68,59 79,92 50,72 21,92 32,59 4,38 39,38"/></symbol>
+<symbol id="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0C54 30 70 46 100 50C70 54 54 70 50 100C46 70 30 54 0 50C30 46 46 30 50 0Z"/></symbol>
+<symbol id="squig" viewBox="0 0 100 60"><path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" d="M6 30q11-30 22 0t22 0t22 0t22 0"/></symbol>
+<symbol id="zig" viewBox="0 0 100 60"><path fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M6 48L26 12L46 48L66 12L86 48"/></symbol>
+<symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14"/></symbol>
+<symbol id="dots" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="16" cy="16" r="9"/><circle cx="50" cy="16" r="9"/><circle cx="84" cy="16" r="9"/><circle cx="16" cy="50" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="84" cy="50" r="9"/><circle cx="16" cy="84" r="9"/><circle cx="50" cy="84" r="9"/><circle cx="84" cy="84" r="9"/></g></symbol>
+<symbol id="heart" viewBox="0 0 100 100"><path fill="currentColor" d="M50 90C10 58 6 28 28 20C40 16 48 24 50 32C52 24 60 16 72 20C94 28 90 56 50 90Z"/></symbol>
+</defs></svg>
+<div id="prog" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" style="display:flex;align-items:center;gap:12px"><img src="images/logo.png" alt="CHG inc. logo" width="43" height="60" style="height:60px;width:auto"><span>The Carter <b>Holdings</b> Group, Inc.</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button class="btn" id="cartBtn" type="button">Order (<span id="cartCount">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+<span class="stk" aria-hidden="true" style="top:8%;left:2%;width:64px;color:var(--lime)" data-s="0.18"><svg class="sp" viewBox="0 0 100 100"><use href="#star"/></svg></span><span class="stk hide-m" aria-hidden="true" style="top:12%;left:46%;width:44px;color:#fff" data-s="0.3"><svg class="pu" viewBox="0 0 100 100"><use href="#sparkle"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:10%;left:4%;width:110px;color:var(--navy)" data-s="0.12"><svg class="wi" viewBox="0 0 100 60"><use href="#squig"/></svg></span><span class="stk hide-m" aria-hidden="true" style="top:46%;left:40%;width:46px;color:var(--purple)" data-s="0.22"><svg class="fl" viewBox="0 0 100 100"><use href="#ring"/></svg></span><span class="stk" aria-hidden="true" style="bottom:6%;right:4%;width:54px;color:#fff" data-s="0.15"><svg class="pu" viewBox="0 0 100 100"><use href="#heart"/></svg></span>
+  <div class="wrap">
+    <div>
+      <h1><span style="--i:0">Shop</span> <span style="--i:1">it.</span> <span style="--i:2">Print</span> <span style="--i:3">it.</span> <span style="--i:4">Ship</span> <span style="--i:5">it.</span></h1>
+      <p>Merchandise, printing, scanning, fax, notary, money transfer, packing supplies, and FedEx and UPS shipping or pickup, all at one counter.</p>
+      <div class="btns"><a class="btn" href="#shop">Browse merchandise</a><a class="btn ghost" href="#services">See services</a></div>
+    </div>
+    <aside class="counter" aria-label="Services at the counter">
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#d3f58b"/><g class="spinr"><defs><path id="bc" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="11" font-weight="800" fill="#1a2764" font-family="Georgia,serif"><textPath href="#bc" textLength="246" lengthAdjust="spacing">SHOP ✦ PRINT ✦ SHIP ✦ FAX ✦ </textPath></text></g><use href="#star" x="40" y="40" width="40" height="40" color="#f6a9d2"/></svg>
+      <h2>At the counter today</h2>
+      <ul>
+        <li>FedEx shipping &amp; pickup <span>Ship / hold</span></li>
+        <li>UPS shipping &amp; pickup <span>Ship / hold</span></li>
+        <li>Printing &amp; scanning <span>Print &amp; scan</span></li>
+        <li>Fax <span>Send / receive</span></li>
+        <li>Notary <span>Public notary</span></li>
+        <li>MoneyGram <span>Send / receive</span></li>
+        <li>Packing supplies <span>Boxes, wrap, envelopes</span></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div><span>FedEx shipping <i>✦</i></span><span>UPS shipping <i>✦</i></span><span>Printing <i>✦</i></span><span>Scanning <i>✦</i></span><span>Fax <i>✦</i></span><span>Notary <i>✦</i></span><span>MoneyGram <i>✦</i></span><span>Packing supplies <i>✦</i></span><span>Merchandise <i>✦</i></span><span>FedEx shipping <i>✦</i></span><span>UPS shipping <i>✦</i></span><span>Printing <i>✦</i></span><span>Scanning <i>✦</i></span><span>Fax <i>✦</i></span><span>Notary <i>✦</i></span><span>MoneyGram <i>✦</i></span><span>Packing supplies <i>✦</i></span><span>Merchandise <i>✦</i></span></div></div>
+
+<section id="shop"><span class="stk hide-m" aria-hidden="true" style="top:38px;right:3%;width:58px;color:var(--purple)" data-s="0.2"><svg class="sp" viewBox="0 0 100 100"><use href="#ring"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:30px;left:1%;width:100px;color:var(--pink)" data-s="0.14"><svg class="wi" viewBox="0 0 100 60"><use href="#squig"/></svg></span><span class="stk hide-m" aria-hidden="true" style="top:46%;right:1%;width:40px;color:var(--pink)" data-s="0.25"><svg class="fl" viewBox="0 0 100 100"><use href="#star"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:50px;right:6%;width:60px;color:var(--purple)" data-s="0.1"><svg class="fl" viewBox="0 0 100 100"><use href="#dots"/></svg></span>
+  <div class="wrap">
+    <h2 class="title">Merchandise</h2>
+    <p class="sub">Tap Add to order and we will have it ready. We confirm sizes and any shipping cost before you pay.</p>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search merchandise" aria-label="Search merchandise">
+      <div id="cats" role="group" aria-label="Categories" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+    <div class="grid" id="products" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="svc" id="services"><span class="stk" aria-hidden="true" style="top:34px;right:5%;width:62px;color:var(--lime)" data-s="0.2"><svg class="sp" viewBox="0 0 100 100"><use href="#star"/></svg></span><span class="stk hide-m" aria-hidden="true" style="top:46%;left:1%;width:90px;color:#fff" data-s="0.14"><svg class="wi" viewBox="0 0 100 60"><use href="#zig"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:36px;right:3%;width:50px;color:var(--pink)" data-s="0.2"><svg class="pu" viewBox="0 0 100 100"><use href="#heart"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:90px;left:5%;width:48px;color:var(--lime)" data-s="0.28"><svg class="pu" viewBox="0 0 100 100"><use href="#sparkle"/></svg></span>
+  <div class="wrap">
+    <h2 class="title">Services</h2>
+    <p class="sub">Shipping, pickup, printing, scanning, fax, notary, money transfer, and packing supplies. Tap Ask us and we will get back to you with details and pricing.</p>
+    <div class="grid" id="services-grid" aria-live="polite"></div>
+    <div class="carriers">
+      <div>FedEx<small>Shipping and package pickup. Ask us for details.</small></div>
+      <div>UPS<small>Shipping and package pickup. Ask us for details.</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="about"><span class="stk hide-m" aria-hidden="true" style="top:30px;left:3%;width:48px;color:var(--pink)" data-s="0.2"><svg class="sp" viewBox="0 0 100 100"><use href="#star"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:26px;right:4%;width:100px;color:var(--purple)" data-s="0.12"><svg class="wi" viewBox="0 0 100 60"><use href="#squig"/></svg></span>
+  <div class="wrap about">
+    <img src="images/owner.jpg" alt="The owner of The Carter Holdings Group standing beside a U.S. Black Chambers banner" loading="lazy" width="900" height="1200">
+    <div>
+      <h2 class="title">About us</h2>
+      <p class="sub">The Carter Holdings Group, Inc. is a one-stop counter for merchandise, FedEx and UPS shipping and pickup, printing, scanning, fax, notary services, MoneyGram money transfer and packing supplies.</p>
+      <p>Come by to pick up something new, ship a package, or get your paperwork handled. Questions? Send us a message below.</p>
+      <a class="btn pink" href="#contact">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact"><span class="stk hide-m" aria-hidden="true" style="top:34px;left:2%;width:46px;color:var(--pink)" data-s="0.2"><svg class="pu" viewBox="0 0 100 100"><use href="#heart"/></svg></span><span class="stk" aria-hidden="true" style="bottom:40px;right:4%;width:54px;color:var(--purple)" data-s="0.25"><svg class="sp" viewBox="0 0 100 100"><use href="#sparkle"/></svg></span><span class="stk hide-m" aria-hidden="true" style="bottom:20px;left:30%;width:100px;color:var(--lime)" data-s="0.1"><svg class="wi" viewBox="0 0 100 60"><use href="#squig"/></svg></span>
+  <div class="wrap contact">
+    <div>
+      <h2 class="title">Visit or contact us</h2>
+      <p class="sub">Stop by, call, or send us a message.</p>
+      <p><strong>The Carter Holdings Group, Inc.</strong><br>816 College Street<br>Eastman, GA 31023<br><a href="mailto:daneesec@gmail.com">daneesec@gmail.com</a><br>Hours: Monday to Friday, 9:00 AM to 5:00 PM</p>
+      <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=816+College+Street+Eastman+GA+31023" target="_blank" rel="noopener">Get directions</a></p>
+    </div>
+    <form id="contactForm">
+      <label class="field">Name<input name="name" required autocomplete="name"></label>
+      <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="field">Message<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn pink" type="submit">Send message</button>
+      <p id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<aside id="cart" hidden aria-label="Your order">
+  <h3>Your order</h3>
+  <ul id="cartList"></ul>
+  <div class="tot"><span>Total</span><span id="cartTotal">$0.00</span></div>
+  <select id="fulfil" aria-label="How do you want to get it?">
+    <option value="pickup">Pick up in store</option>
+    <option value="fedex">Ship with FedEx</option>
+    <option value="ups">Ship with UPS</option>
+  </select>
+  <p style="margin:0 0 8px;font-size:.82rem;color:#c9c3e6">We confirm sizes and any shipping cost before you pay.</p>
+  <textarea id="cNotes" rows="2" placeholder="Size, color, or other notes" aria-label="Size, color, or other notes" style="width:100%;margin-bottom:8px;padding:8px;border-radius:10px;border:0;font:inherit"></textarea>
+  <input id="cName" placeholder="Your name" autocomplete="name" aria-label="Your name" style="width:100%;margin-bottom:8px;padding:8px;border-radius:10px;border:0;font:inherit">
+  <input id="cContact" placeholder="Email or phone" autocomplete="email" aria-label="Email or phone" style="width:100%;margin-bottom:10px;padding:8px;border-radius:10px;border:0;font:inherit">
+  <button class="btn" id="sendOrder" type="button">Send order to store</button>
+  <p id="orderMsg" role="status" style="margin:8px 0 0;font-size:.9rem"></p>
+</aside>
+
+<footer><div class="wrap" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><img src="images/logo.png" alt="" width="34" height="48" style="height:48px;width:auto"><div>© <span id="yr"></span> <b>The Carter Holdings Group, Inc.</b> All rights reserved.<br>816 College Street, Eastman, GA 31023</div></div></footer>
+
+<script src="products.js"></script>
+<script>
+/* Products and services are listed in products.js. Edit that file to change what appears on the site.
+   Orders and messages are emailed through FormSubmit. The first message must be confirmed from the inbox (see README). */
+const CONFIG = {
+  serviceCategories: ["Shipping","Printing","Scanning","Fax","Notary","Money Transfer","Services"],
+  emailEndpoint: "https://formsubmit.co/ajax/Daneesec@gmail.com",
+  currency: "USD"
+};
+async function loadItems(){ return window.PRODUCTS || []; }
+async function sendEmail(body){
+  const r = await fetch(CONFIG.emailEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+  const d = await r.json();
+  if(d.success===false||d.success==="false") throw new Error("rejected");
+}
+
+/* ---------- UI ---------- */
+const fmt = n => new Intl.NumberFormat("en-US",{style:"currency",currency:CONFIG.currency}).format(n);
+const $ = id => document.getElementById(id);
+const cart = new Map();
+let items = [], activeCat = "All", ci = 0;
+
+const isService = i => CONFIG.serviceCategories.some(c=>c.toLowerCase()===i.category.toLowerCase());
+
+function card(i){
+  const el = document.createElement("article");
+  el.className = "card rv";
+  const k = ci++; el.style.setProperty("--d",(k%4)*70+"ms");
+  const tag = document.createElement("span"); tag.className="tag"; tag.textContent=i.category;
+  const h = document.createElement("h3"); h.textContent=i.name;
+  const p = document.createElement("p"); p.textContent=i.desc;
+  const row = document.createElement("div"); row.className="row";
+  const pr = document.createElement("span"); pr.className="price"; pr.textContent=i.price==null?"Ask for price":i.price===0?"Free":fmt(i.price);
+  const out = i.qty!==undefined && i.qty<=0;
+  const b = document.createElement("button"); b.className="btn"; b.type="button";
+  const ask = isService(i) || i.price==null;
+  b.textContent = ask ? "Ask us" : (out ? "Sold out" : "Add to order"); b.disabled = !ask && out;
+  b.addEventListener("click",()=> ask ? askAbout(i) : add(i));
+  row.append(pr,b);
+  el.append(tag,h,p,row);
+  if(i.qty!==undefined && !isService(i)){
+    const s=document.createElement("span"); s.className="stock";
+    s.textContent = out ? "Out of stock" : (i.qty<=5 ? "Only "+i.qty+" left" : "In stock");
+    el.append(s);
+  }
+  el.prepend(media(i,k));
+  return el;
+}
+
+function render(){
+  ci=0;
+  const q = $("q").value.trim().toLowerCase();
+  const goods = items.filter(i=>!isService(i));
+  const cats = ["All",...new Set(goods.map(i=>i.category))];
+  const box = $("cats"); box.replaceChildren();
+  cats.forEach(c=>{
+    const b=document.createElement("button"); b.className="chip"; b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed",String(c===activeCat));
+    b.addEventListener("click",()=>{activeCat=c;render();});
+    box.append(b);
+  });
+  const shown = goods.filter(i=>(activeCat==="All"||i.category===activeCat)&&(!q||(i.name+" "+i.desc).toLowerCase().includes(q)));
+  $("products").replaceChildren(...(shown.length?shown.map(card):[Object.assign(document.createElement("p"),{textContent:"No items match. Try a different search or category."})]));
+  const svc = items.filter(isService);
+  $("services-grid").replaceChildren(...(svc.length?svc.map(card):[Object.assign(document.createElement("p"),{textContent:"Services are not available right now. Please call the store."})]));
+  watch();
+}
+
+function askAbout(i){
+  const f=$("contactForm");
+  f.message.value="Hi, I would like to ask about: "+i.name+".";
+  $("contact").scrollIntoView({behavior:calm?"auto":"smooth"});
+  setTimeout(()=>f.name.focus({preventScroll:true}),400);
+}
+function add(i){
+  const e = cart.get(i.id);
+  e ? e.n++ : cart.set(i.id,{item:i,n:1});
+  drawCart(); $("cart").hidden=false;
+}
+function drawCart(){
+  const ul=$("cartList"); ul.replaceChildren();
+  let total=0,count=0;
+  cart.forEach(({item,n})=>{
+    total+=item.price*n; count+=n;
+    const li=document.createElement("li");
+    const t=document.createElement("span"); t.textContent=n+" × "+item.name;
+    const x=document.createElement("button"); x.className="chip"; x.type="button"; x.textContent="Remove";
+    x.setAttribute("aria-label","Remove "+item.name);
+    x.style.cssText="color:#fff;border-color:#fff;padding:2px 10px;font-size:.8rem";
+    x.addEventListener("click",()=>{cart.delete(item.id);drawCart();});
+    li.append(t,x); ul.append(li);
+  });
+  $("cartTotal").textContent=fmt(total);
+  $("cartCount").textContent=count;
+}
+
+$("cartBtn").addEventListener("click",()=>{$("cart").hidden=!$("cart").hidden;});
+$("q").addEventListener("input",render);
+
+$("sendOrder").addEventListener("click",async()=>{
+  const msg=$("orderMsg");
+  if(!cart.size){msg.textContent="Add at least one item first.";return;}
+  const name=$("cName").value.trim(), contact=$("cContact").value.trim();
+  if(!name||!contact){msg.textContent="Enter your name and an email or phone so we can reach you.";return;}
+  let total=0;
+  const lines=[...cart.values()].map(({item,n})=>{total+=item.price*n;return n+" x "+item.name+" ("+fmt(item.price)+" each)";});
+  const how={pickup:"Pick up in store",fedex:"Ship with FedEx",ups:"Ship with UPS"}[$("fulfil").value];
+  const body={_subject:"New website order from "+name,_template:"table",_captcha:"false",_honey:"",
+    Name:name,"Email or phone":contact,"How they want it":how,Items:lines.join("\n"),Total:fmt(total),"Size / color notes":$("cNotes").value.trim()||"none"};
+  if(contact.includes("@")) body._replyto=contact;
+  msg.textContent="Sending...";
+  try{
+    await sendEmail(body);
+    cart.clear(); drawCart(); $("cNotes").value="";
+    msg.textContent="Order sent. We will contact you to confirm.";
+  }catch(e){
+    msg.textContent="We could not send the order. Please try again or call the store.";
+  }
+});
+
+$("contactForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target, msg=$("formMsg");
+  msg.textContent="Sending...";
+  try{
+    await sendEmail({_subject:"Website message from "+f.name.value,_template:"table",_captcha:"false",_honey:"",_replyto:f.email.value,
+      Name:f.name.value,Email:f.email.value,Message:f.message.value});
+    f.reset(); msg.textContent="Message sent. We will reply by email.";
+  }catch(err){
+    msg.textContent="We could not send your message. Please call the store.";
+  }
+});
+
+
+const ICONS={
+ bag:'<path d="M14 22h36l-3 32H17zM24 22v-4a8 8 0 0116 0v4"/>',
+ box:'<path d="M8 20l24-10 24 10v26l-24 10L8 46zM8 20l24 10 24-10M32 30v26"/>',
+ print:'<path d="M18 24V10h28v14M12 24h40v22h-8M12 24v22h8M20 36h24v18H20z"/>',
+ fax:'<path d="M14 26h36v24H14zM20 26V12h24v14M22 36h8M38 36h4M22 43h20"/>',
+ money:'<path d="M8 20h48v24H8zM32 38a6 6 0 100-12 6 6 0 000 12zM16 29v6M48 29v6"/>',
+ notary:'<path d="M32 8a10 10 0 0110 10c0 5-4 7-4 12H26c0-5-4-7-4-12A10 10 0 0132 8zM18 36h28v8H18zM14 52h36"/>',
+ scan:'<path d="M10 22V12h10M44 12h10v10M54 42v10H44M20 52H10V42M10 32h44"/>'
+};
+function iconFor(i){
+  const t=(i.category+" "+i.name).toLowerCase();
+  if(!isService(i)) return "bag";
+  return t.includes("money")?"money":t.includes("notary")?"notary":t.includes("scan")?"scan":t.includes("print")?"print":t.includes("fax")?"fax":"box";
+}
+function media(i,k){
+  const m=document.createElement("div"); m.className="media m"+(k%3);
+  const showIcon=()=>{m.replaceChildren(); m.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[iconFor(i)]+'</svg>');};
+  if(i.img && /^(https:\/\/|images\/)/.test(i.img)){
+    const im=document.createElement("img"); im.src=i.img; im.alt=i.name; im.loading="lazy";
+    im.addEventListener("error",showIcon); m.append(im);
+  } else showIcon();
+  return m;
+}
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let io;
+function watch(){
+  const els=document.querySelectorAll(".rv:not(.in)");
+  if(calm||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return;}
+  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+  els.forEach(e=>io.observe(e));
+}
+const stks=[...document.querySelectorAll(".stk")], prog=$("prog");
+let tick=false;
+function onScroll(){
+  if(tick) return; tick=true;
+  requestAnimationFrame(()=>{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform="scaleX("+(max>0?Math.min(1,scrollY/max):0)+")";
+    if(!calm) stks.forEach(s=>{
+      const t=s.parentElement.getBoundingClientRect().top;
+      s.style.setProperty("--py",Math.max(-140,Math.min(140,-t*parseFloat(s.dataset.s||0)))+"px");
+      s.style.setProperty("--rot",Math.max(-40,Math.min(40,-t*.03))+"deg");
+    });
+    tick=false;
+  });
+}
+addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll); onScroll();
+
+$("yr").textContent=new Date().getFullYear();
+loadItems().then(r=>{items=r;render();});
+</script>
+</body>
+</html>
