@@ -6,6 +6,7 @@
    { id:"x", name:"Name", desc:"Short description", price:25, category:"T-Shirts", img:"images/photo.jpg" }
 
    - price: a number like 25 or 113.5. Use null to show "Ask for price".
+   - unit: optional text after the price, like "a copy" or "for each page".
    - img: a photo in the images folder. Leave it out to show an icon instead.
    - category: items with a category listed under "serviceCategories"
      (Shipping, Printing, Scanning, Fax, Notary, Money Transfer, Services) appear in the
@@ -33,9 +34,11 @@ window.PRODUCTS = [
   { id:"svc-fedex", name:"FedEx Shipping & Pickup", desc:"Ship your packages with FedEx and pick up held packages here.", price:null, category:"Shipping" },
   { id:"svc-ups", name:"UPS Shipping & Pickup", desc:"Ship your packages with UPS and pick up held packages here.", price:null, category:"Shipping" },
   { id:"svc-supplies", name:"Packing Supplies", desc:"Bubble wrap, boxes, envelopes, premade bags and other packaging materials.", price:null, category:"Shipping" },
+  { id:"svc-copies", name:"Copies", desc:"Copies made at the counter.", price:1, unit:"a copy", category:"Printing" },
+  { id:"svc-envelopes", name:"Envelopes", desc:"Regular envelopes without shipping (FedEx and UPS).", price:1, category:"Shipping" },
   { id:"svc-print", name:"Printing", desc:"Document printing.", price:null, category:"Printing" },
   { id:"svc-scan", name:"Scanning", desc:"Document scanning services.", price:null, category:"Scanning" },
-  { id:"svc-fax", name:"Fax", desc:"Send and receive faxes.", price:null, category:"Fax" },
+  { id:"svc-fax", name:"Fax", desc:"Send and receive faxes.", price:1, unit:"for each page", category:"Fax" },
   { id:"svc-moneygram", name:"MoneyGram Money Transfer", desc:"Send and receive money for cash pickup, bank accounts, debit cards and mobile wallets.", price:null, category:"Money Transfer" },
-  { id:"svc-notary", name:"Notary Services", desc:"Notary public services at the counter.", price:null, category:"Notary" }
+  { id:"svc-notary", name:"Notary Services", desc:"Notary public services at the counter.", price:20, category:"Notary" }
 ];

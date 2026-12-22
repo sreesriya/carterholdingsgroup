@@ -56,7 +56,7 @@ h2.title{font-size:clamp(1.9rem,3.8vw,2.7rem);letter-spacing:-.01em;margin:0 0 6
 .card h3{margin:0;font-size:1.1rem;line-height:1.25}
 .card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
 .card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
-.price{font-weight:800;font-size:1.2rem;color:var(--pink-deep)}
+.price{font-weight:800;font-size:1.15rem;color:var(--pink-deep)}
 .card .btn{padding:8px 16px;font-size:.9rem}
 .stock{font-size:.8rem;color:var(--muted)}
 .svc{background:var(--purple);color:var(--navy)}
@@ -224,7 +224,7 @@ h2.title{text-decoration:underline wavy var(--pink);text-decoration-thickness:3p
     <div>
       <h2 class="title">Visit or contact us</h2>
       <p class="sub">Stop by, call, or send us a message.</p>
-      <p><strong>The Carter Holdings Group, Inc.</strong><br>816 College Street<br>Eastman, GA 31023<br><a href="mailto:daneesec@gmail.com">daneesec@gmail.com</a><br>Hours: Monday to Friday, 9:00 AM to 5:00 PM</p>
+      <p><strong>The Carter Holdings Group, Inc.</strong><br>816 College Street<br>Eastman, GA 31023<br><a href="mailto:daneesecarter@carterholdingsgroupinc.org">daneesecarter@carterholdingsgroupinc.org</a><br>Hours: Monday to Friday, 9:00 AM to 5:00 PM</p>
       <p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=816+College+Street+Eastman+GA+31023" target="_blank" rel="noopener">Get directions</a></p>
     </div>
     <form id="contactForm">
@@ -263,15 +263,27 @@ h2.title{text-decoration:underline wavy var(--pink);text-decoration-thickness:3p
    Orders and messages are emailed through FormSubmit. The first message must be confirmed from the inbox (see README). */
 const CONFIG = {
   serviceCategories: ["Shipping","Printing","Scanning","Fax","Notary","Money Transfer","Services"],
-  emailEndpoint: "https://formsubmit.co/ajax/Daneesec@gmail.com",
+  email: "daneesecarter@carterholdingsgroupinc.org",
+  emailEndpoint: "https://formsubmit.co/ajax/daneesecarter@carterholdingsgroupinc.org",
   currency: "USD"
 };
 async function loadItems(){ return window.PRODUCTS || []; }
+function fail(el,subject,text){
+  el.textContent="We could not send it from here. ";
+  const a=document.createElement("a");
+  a.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
+  a.textContent="Tap here to email us instead.";
+  el.append(a);
+}
 async function sendEmail(body){
-  const r = await fetch(CONFIG.emailEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)});
-  if(!r.ok) throw new Error(r.status);
-  const d = await r.json();
-  if(d.success===false||d.success==="false") throw new Error("rejected");
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), 15000);   // stop waiting after 15 seconds
+  try{
+    const r = await fetch(CONFIG.emailEndpoint,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    if(d.success===false||d.success==="false") throw new Error("rejected");
+  } finally { clearTimeout(timer); }
 }
 
 /* ---------- UI ---------- */
@@ -290,7 +302,7 @@ function card(i){
   const h = document.createElement("h3"); h.textContent=i.name;
   const p = document.createElement("p"); p.textContent=i.desc;
   const row = document.createElement("div"); row.className="row";
-  const pr = document.createElement("span"); pr.className="price"; pr.textContent=i.price==null?"Ask for price":i.price===0?"Free":fmt(i.price);
+  const pr = document.createElement("span"); pr.className="price"; pr.textContent=i.price==null?"Ask for price":i.price===0?"Free":fmt(i.price)+(i.unit?" "+i.unit:"");
   const out = i.qty!==undefined && i.qty<=0;
   const b = document.createElement("button"); b.className="btn"; b.type="button";
   const ask = isService(i) || i.price==null;
@@ -322,7 +334,7 @@ function render(){
   const shown = goods.filter(i=>(activeCat==="All"||i.category===activeCat)&&(!q||(i.name+" "+i.desc).toLowerCase().includes(q)));
   $("products").replaceChildren(...(shown.length?shown.map(card):[Object.assign(document.createElement("p"),{textContent:"No items match. Try a different search or category."})]));
   const svc = items.filter(isService);
-  $("services-grid").replaceChildren(...(svc.length?svc.map(card):[Object.assign(document.createElement("p"),{textContent:"Services are not available right now. Please call the store."})]));
+  $("services-grid").replaceChildren(...(svc.length?svc.map(card):[Object.assign(document.createElement("p"),{textContent:"Services are not available right now. Please email daneesecarter@carterholdingsgroupinc.org."})]));
   watch();
 }
 
@@ -374,7 +386,7 @@ $("sendOrder").addEventListener("click",async()=>{
     cart.clear(); drawCart(); $("cNotes").value="";
     msg.textContent="Order sent. We will contact you to confirm.";
   }catch(e){
-    msg.textContent="We could not send the order. Please try again or call the store.";
+    fail(msg,"Website order from "+name,lines.join("\n")+"\nTotal: "+fmt(total)+"\n"+how+"\nContact: "+contact+"\nNotes: "+($("cNotes").value.trim()||"none"));
   }
 });
 
@@ -387,7 +399,7 @@ $("contactForm").addEventListener("submit",async e=>{
       Name:f.name.value,Email:f.email.value,Message:f.message.value});
     f.reset(); msg.textContent="Message sent. We will reply by email.";
   }catch(err){
-    msg.textContent="We could not send your message. Please call the store.";
+    fail(msg,"Website message from "+f.name.value,f.message.value+"\n\nFrom: "+f.name.value+" ("+f.email.value+")");
   }
 });
 
