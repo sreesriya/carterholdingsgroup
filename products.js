@@ -9,7 +9,7 @@
    - unit: optional text after the price, like "a copy" or "for each page".
    - img: a photo in the images folder. Leave it out to show an icon instead.
    - category: items with a category listed under "serviceCategories"
-     (Shipping, Printing, Scanning, Fax, Notary, Money Transfer, Services) appear in the
+     (Shipping, Printing, Scanning, Fax, Notary, Services). The category "MoneyGram" has its own section appear in the
      Services section. Every other category appears under Merchandise.
    - Keep a comma after each item except the last one.
    ============================================================ */
@@ -30,6 +30,13 @@ window.PRODUCTS = [
   { id:"bag-mk", name:"Michael Kors Sling Bag", desc:"Navy and white logo-print sling bag with a front zip pocket.", price:95, category:"Bags", img:"images/bag-mk.jpg" },
   { id:"bag-dooney", name:"Dooney & Bourke Crossbody Set", desc:"Black multicolor logo-print crossbody with a matching wristlet.", price:null, category:"Bags", img:"images/bag-dooney.jpg" },
 
+  /* ---------- MoneyGram (its own section) ---------- */
+  { id:"mg-cash", name:"Cash Pickup", desc:"Send money for the receiver to pick up as cash.", price:null, category:"MoneyGram" },
+  { id:"mg-wallet", name:"To Mobile Wallets", desc:"Send money straight to a mobile wallet.", price:null, category:"MoneyGram" },
+  { id:"mg-debit", name:"To Debit Cards", desc:"Send money to a debit card.", price:null, category:"MoneyGram" },
+  { id:"mg-bank", name:"To Bank Accounts", desc:"Send money to a bank account.", price:null, category:"MoneyGram" },
+  { id:"mg-orders", name:"Print Money Orders", desc:"Money orders printed at the counter.", price:null, category:"MoneyGram" },
+
   /* ---------- Services (prices on request) ---------- */
   { id:"svc-fedex", name:"FedEx Shipping & Pickup", desc:"Ship your packages with FedEx and pick up held packages here.", price:null, category:"Shipping" },
   { id:"svc-ups", name:"UPS Shipping & Pickup", desc:"Ship your packages with UPS and pick up held packages here.", price:null, category:"Shipping" },
@@ -39,6 +46,5 @@ window.PRODUCTS = [
   { id:"svc-print", name:"Printing", desc:"Document printing.", price:null, category:"Printing" },
   { id:"svc-scan", name:"Scanning", desc:"Document scanning services.", price:null, category:"Scanning" },
   { id:"svc-fax", name:"Fax", desc:"Send and receive faxes.", price:1, unit:"for each page", category:"Fax" },
-  { id:"svc-moneygram", name:"MoneyGram Money Transfer", desc:"Send and receive money for cash pickup, bank accounts, debit cards and mobile wallets.", price:null, category:"Money Transfer" },
   { id:"svc-notary", name:"Notary Services", desc:"Notary public services at the counter.", price:20, category:"Notary" }
 ];
